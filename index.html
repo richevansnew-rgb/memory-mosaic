@@ -1430,7 +1430,10 @@ async function openImage(){
 }
 $('save').addEventListener('click',async()=>{
   const b=await blob();if(!b)return;
-  if(!downloads){openImage();return}
+  if(!downloads){
+    try{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='memory-mosaic.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);setStatus('Saved to your Downloads folder as memory-mosaic.jpg.')}
+    catch(e){openImage()}
+    return}
   try{await downloads.save({filename:'memory-mosaic.jpg',data:b});setStatus('Saved.')}
   catch(e){if(e&&e.code==='declined')return;openImage()}
 });
