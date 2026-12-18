@@ -540,7 +540,7 @@ $('tilesIn').addEventListener('change',e=>{importFiles(e.target.files).then(()=>
 $('dirIn').addEventListener('change',e=>{importFiles(e.target.files).then(()=>{e.target.value=''})});
 /* ---------- OneDrive: sign in, albums, folders, previews ---------- */
 // Set after registering the app with Microsoft (Application / client ID). Not a secret.
-const CLIENT_ID='__CLIENT_ID__';
+const CLIENT_ID='8bb17119-c98d-4448-bbff-6d35dd4dcb2f';
 const DEMO=new URLSearchParams(location.search).has('demo')||CLIENT_ID.startsWith('__');
 const AUTH='https://login.microsoftonline.com/consumers/oauth2/v2.0',GRAPH='https://graph.microsoft.com/v1.0';
 const SCOPES='Files.Read User.Read offline_access';
